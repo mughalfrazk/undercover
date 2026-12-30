@@ -12,6 +12,12 @@ const day = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
+const shortDay = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
 const clock = new Intl.DateTimeFormat("en-US", {
   hour: "numeric",
   minute: "2-digit",
@@ -24,6 +30,10 @@ export function money(amount: number): string {
 
 export function date(isoDate: string): string {
   return day.format(new Date(`${isoDate}T00:00:00Z`));
+}
+
+export function shortDate(isoDate: string): string {
+  return shortDay.format(new Date(`${isoDate}T00:00:00Z`));
 }
 
 export function time(isoTime: string): string {

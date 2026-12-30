@@ -5,6 +5,8 @@ test("the queue lists every claim", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Claims queue" }),
   ).toBeVisible();
+  await expect(page.locator("tbody tr")).toHaveCount(12);
+  await page.getByRole("button", { name: "Show 13 more" }).click();
   await expect(page.locator("tbody tr")).toHaveCount(25);
   const last = page.getByRole("row").filter({ hasText: "CLM-1025" });
   await expect(last.getByText("Waiting")).toBeVisible();
@@ -27,4 +29,19 @@ test("the header opens the instructions", async ({ page }) => {
   await expect(page).toHaveURL("/instructions");
   await expect(page.getByText(/You are the UnderCover Agent/)).toBeVisible();
   await expect(page.getByText(/How we work out your payment/)).toBeVisible();
+});
+
+test("the dashboard switches to dark mode and keeps it", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  const html = page.locator("html");
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Dark mode" }).click();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("body")).toHaveCSS(
+    "background-color",
+    "rgb(11, 29, 42)",
+  );
+  await page.reload();
+  await expect(html).toHaveAttribute("data-theme", "dark");
 });

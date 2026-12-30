@@ -1,4 +1,5 @@
 import { Link, NavLink, Route, Routes } from "react-router";
+import { ThemeToggle } from "./components/ThemeToggle";
 import { ClaimPage } from "./pages/ClaimPage";
 import { InstructionsPage } from "./pages/InstructionsPage";
 import { QueuePage } from "./pages/QueuePage";
@@ -15,6 +16,7 @@ export function App() {
             Queue
           </NavLink>
           <NavLink to="/instructions">Instructions</NavLink>
+          <ThemeToggle />
         </nav>
       </header>
       <main className="page">
